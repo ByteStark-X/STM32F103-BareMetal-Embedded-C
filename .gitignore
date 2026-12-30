@@ -1,0 +1,14 @@
+# Build artifacts & IDE temp files
+*.o
+*.d
+*.su
+*.cyclo
+*.list
+*.map
+.pio/
+Debug/
+Release/
+.vscode/.browse*
+*.tmp
+Thumbs.db
+.DS_Store

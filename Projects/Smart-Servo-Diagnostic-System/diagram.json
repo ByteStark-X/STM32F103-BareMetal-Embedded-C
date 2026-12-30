@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "author": "Vineet Kumar",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-stm32-bluepill",
+      "id": "stm32",
+      "top": 140,
+      "left": -120,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": 150,
+      "left": 50,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo1",
+      "top": 100,
+      "left": 170,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -40,
+      "left": -280,
+      "attrs": {
+        "pins": "i2c",
+        "i2cAddress": "0x27"
+      }
+    },
+    {
+      "type": "wokwi-logic-analyzer",
+      "id": "logic1",
+      "top": 280,
+      "left": 70,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "stm32:A10", "$serialMonitor:TX", "green", [] ],
+    [ "stm32:A9", "$serialMonitor:RX", "green", [] ],
+    [ "pot1:VCC", "stm32:3V3.1", "red", [] ],
+    [ "pot1:GND", "stm32:GND.1", "black", [] ],
+    [ "pot1:SIG", "stm32:A0", "orange", [] ],
+    [ "servo1:V+", "stm32:5V.1", "red", [] ],
+    [ "servo1:GND", "stm32:GND.2", "black", [] ],
+    [ "servo1:PWM", "stm32:A1", "blue", [] ],
+    [ "lcd1:VCC", "stm32:5V.1", "red", [] ],
+    [ "lcd1:GND", "stm32:GND.3", "black", [] ],
+    [ "lcd1:SCL", "stm32:B6", "yellow", [] ],
+    [ "lcd1:SDA", "stm32:B7", "cyan", [] ],
+    [ "logic1:GND", "stm32:GND.3", "black", [] ],
+    [ "logic1:D0", "stm32:A1", "blue", [] ],
+    [ "logic1:D1", "stm32:B6", "yellow", [] ],
+    [ "logic1:D2", "stm32:B7", "cyan", [] ],
+    [ "logic1:D3", "stm32:A9", "green", [] ]
+  ],
+  "dependencies": {}
+}

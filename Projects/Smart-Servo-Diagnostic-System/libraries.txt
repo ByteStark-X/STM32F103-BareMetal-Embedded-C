@@ -1,0 +1,1 @@
+# Wokwi Library List (100% Pure Bare-Metal Register Programming — No External Libraries)
